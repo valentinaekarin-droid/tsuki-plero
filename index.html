@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head> 
+
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook&display=swap" rel="stylesheet">
+
+<meta charset="UTF-8">
+
+<title>tsuki ♡ plero</title>
+
+<style>
+
+.game {
+
+    margin-top: 30px;
+
+}
+
+.area {
+
+    width: 300px;
+
+    height: 200px;
+
+    margin: auto;
+
+    position: relative;
+
+    border: 2px solid pink;
+
+    border-radius: 10px;
+
+}
+
+#coracao {
+
+    position: absolute;
+
+    font-size: 40px;
+
+    cursor: pointer;
+
+    color: hotpink;
+
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&display=swap');
+body {
+
+    background: 
+
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+
+        url("static/fundo.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-attachment: fixed;
+
+    color: white;
+
+    text-align: center;
+
+    font-family: Arial
+}
+
+/* título */
+
+h1 {
+
+    margin-top: 20px;
+
+    text-shadow: 0 0 10px pink;
+
+    font-family: 'Cinzel Decorative', serif; 
+
+}
+
+.frase {
+
+    font-family: 'Cinzel Decorative', serif;
+}
+
+/* contador */
+
+#tempo {
+
+    margin: 15px;
+
+    font-size: 18px;
+
+}
+
+/* SLIDER (SEM CORTAR E SEM BLUR) */
+
+.slider {
+
+    width: 300px;
+
+    height: 400px;
+
+    margin: 20px auto;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 15px;
+
+    box-shadow: 0 0 20px pink;
+
+}
+
+/* todas as imagens */
+
+.slide {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    opacity: 0;
+
+    transition: opacity 1s ease;
+
+    z-index: 0;
+
+}
+
+/* imagem ativa */
+
+.slide.active {
+
+    opacity: 1;
+
+    z-index: 1;
+
+}
+/* PLAYER */
+
+.player {
+
+    width: 300px;
+
+    margin: 20px auto;
+
+    background: #121212;
+
+    border-radius: 15px;
+
+    padding: 15px;
+
+}
+
+.capa {
+
+    width: 100%;
+
+    border-radius: 10px;
+
+}
+
+.play-btn {
+
+    background: #1db954;
+
+    border: none;
+
+    color: white;
+
+    padding: 10px;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+}
+
+/* barra */
+
+.barra {
+
+    width: 100%;
+
+    height: 5px;
+
+    background: #333;
+
+    margin-top: 10px;
+
+}
+
+#progresso {
+
+    height: 5px;
+
+    width: 0%;
+
+    background: #1db954;
+
+}
+
+/* botão carta */
+
+.botao-carta {
+
+    margin-top: 15px;
+
+    padding: 10px 20px;
+
+    background: #ff4d88;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+}
+
+/* carta */
+
+.carta {
+
+    display: none;
+
+    margin: 20px;
+
+    padding: 15px;
+
+    background: #111;
+
+    border-radius: 10px;
+
+}
+
+</style>
+
+</head>
+
+<body> 
+
+<script>
+
+let senha = prompt("Digite a senha 💜");
+
+if (senha !== "oiteamo") {
+
+    document.body.innerHTML = "acesso negado 💔";
+
+}
+
+</script>
+
+<h1>tsuki ♡ plero</h1>
+
+<div id="tempo"></div>
+
+<!-- SLIDER --> 
+
+<div class="slider">
+
+    <img src="static/foto1.jpg" class="slide active">
+
+    <img src="static/foto2.jpg" class="slide">
+
+    <img src="static/foto3.jpg" class="slide">
+
+    <video class="slide" muted>
+
+        <source src="static/video.mp4" type="video/mp4">
+
+    </video>
+
+</div>
+<p class=frase>desde 28/09/2025 vc é meu lugar favorito!!💥</p>
+
+<!-- PLAYER -->
+
+<div class="player">
+
+    <img src="static/capa.jpg" class="capa">
+
+    <h3>Watermelon</h3>
+
+    <p>John + Jane Q. Public</p>
+
+    <button class="play-btn" onclick="toggleMusic()" id="btn">▶</button>
+
+    <div class="barra">
+
+        <div id="progresso"></div>
+
+    </div>
+
+    <audio id="audio">
+
+        <source src="static/musica.mp3" type="audio/mpeg">
+
+    </audio>
+
+</div>
+
+<!-- CARTA -->
+
+<button class="botao-carta" onclick="toggleCarta()">💌 mensagem!!</button>
+
+<div class="carta" id="carta">
+
+    ALO AMOR EU TE AMO MUIYO TA FEIO EU SEI, ODEIO HTML,
+MAS TE AMO MUITO!!!!(●'◡'●) 
+
+</div>
+
+<div class="game">
+
+    <h2>💗 pega o coração</h2>
+
+    <p>Pontos: <span id="score">0</span></p>
+
+    <div class="area">
+
+        <div id="coracao">♡</div>
+
+    </div>
+
+    <p id="msg"></p>
+
+</div>
+
+<script>
+
+// CONTADOR
+
+const inicio = new Date("2025-09-28T00:00:00");
+
+setInterval(() => {
+
+    const agora = new Date();
+
+    const diff = agora - inicio;
+
+    const dias = Math.floor(diff / (1000*60*60*24));
+
+    const horas = Math.floor(diff / (1000*60*60)) % 24;
+
+    const minutos = Math.floor(diff / (1000*60)) % 60;
+
+    const segundos = Math.floor(diff / 1000) % 60;
+
+    document.getElementById("tempo").innerText =
+
+        dias + " dias, " +
+
+        horas + "h " +
+
+        minutos + "m " +
+
+        segundos + "s 🖤";
+
+}, 1000);
+
+// SLIDER
+
+let slides = document.querySelectorAll(".slide");
+
+let i = 0;
+
+function nextSlide() {
+
+    slides[i].classList.remove("active");
+
+    i = (i + 1) % slides.length;
+
+    slides[i].classList.add("active");
+
+    if (slides[i].tagName === "VIDEO") {
+
+        slides[i].currentTime = 0;
+
+        slides[i].play();
+
+        slides[i].onended = () => nextSlide();
+
+    } else {
+
+        setTimeout(nextSlide, 2000); // 2 segundos
+
+    }
+
+}
+
+setTimeout(nextSlide, 2000);
+
+// PLAYER
+
+const audio = document.getElementById("audio");
+
+const btn = document.getElementById("btn");
+
+const progresso = document.getElementById("progresso");
+
+function toggleMusic(){
+
+    if(audio.paused){
+
+        audio.play();
+
+        btn.innerText = "⏸";
+
+    } else {
+
+        audio.pause();
+
+        btn.innerText = "▶";
+
+    }
+
+}
+
+audio.addEventListener("timeupdate", () => {
+
+    progresso.style.width = (audio.currentTime / audio.duration * 100) + "%";
+
+});
+
+// CARTA
+
+function toggleCarta(){
+
+    const carta = document.getElementById("carta");
+
+    carta.style.display = carta.style.display === "block" ? "none" : "block";
+
+
+
+}
+
+let coracao = document.getElementById("coracao");
+
+let score = 0;
+
+function moverCoracao() {
+
+    let x = Math.random() * 260;
+
+    let y = Math.random() * 160;
+
+    coracao.style.left = x + "px";
+
+    coracao.style.top = y + "px";
+
+}
+
+coracao.onclick = () => {
+
+    score++;
+
+    document.getElementById("score").innerText = score;
+
+    moverCoracao();
+
+    if(score == 5){
+
+        document.getElementById("msg").innerText = "você ganhou um beijo 💋";
+
+    }
+
+    if(score == 10){
+
+        document.getElementById("msg").innerText = "eu te amo 🖤";
+
+    }
+
+};
+
+moverCoracao();
+</script>
+
+</body>
+
+</html>
